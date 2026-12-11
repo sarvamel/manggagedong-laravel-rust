@@ -44,6 +44,7 @@ serde = { version = "1", features = ["derive"] }
 thiserror = "2"
 pisangambon-laravel = { path = "../pisangambon-laravel-rust" }
 sawomatang-laravel = { path = "../sawomatang-laravel-rust" }
+nanasmadu-laravel = { path = "../nanasmadu-laravel-rust" }
 jambubiji-laravel = { path = "../karung-laravel-rust" }
 
 # Applications choose their own driver. These features only let this crate

@@ -1,6 +1,8 @@
 # manggagedong-laravel
 
-`manggagedong-laravel` menyediakan kitchen prep batches, fulfillments, and waste untuk aplikasi Laravel for Rust.
+`manggagedong-laravel` menyediakan batch dapur, fulfillment order, dan waste untuk
+aplikasi Laravel for Rust. Package ini memecah resep lewat `pisangambon` dan menulis
+stok lewat `jambubiji`.
 
 Provider `ManggaGedongServiceProvider` mendaftarkan migrasi package. Daftarkan provider
 di aplikasi:
@@ -14,4 +16,15 @@ let app = Application::configure()
         providers.add(ManggaGedongServiceProvider);
     })
     .create();
+```
+
+`Kitchen` adalah service tanpa state:
+
+```rust
+use manggagedong_laravel::{Kitchen, NewBatch};
+
+let kitchen = Kitchen::new();
+let batch = kitchen
+    .plan(NewBatch::new("batch-1", recipe_id, 2_000, "kemang"))
+    .await?;
 ```

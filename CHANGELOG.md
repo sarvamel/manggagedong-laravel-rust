@@ -8,4 +8,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Initial package scaffold from the `everything-laravel-rust` template.
+- Prep batches in `mangga_batches` and their movements in `mangga_batch_movements`.
+- Order-line consumption in `mangga_fulfillments` and `mangga_fulfillment_lines`.
+- Stock loss in `mangga_waste`.
+- `Kitchen::plan`, `start`, `complete`, `fulfill`, `reverse_fulfillment`, and
+  `record_waste`.
+- Completion writes `prep_out` and `prep_in` movements; fulfillment writes `sale`;
+  reversal writes `refund`; waste writes `waste`.
+- Idempotent completion, fulfillment, reversal, and waste through stored rows and
+  movement keys.

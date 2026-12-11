@@ -2387,6 +2387,7 @@ version = "0.1.0"
 dependencies = [
  "jambubiji-laravel",
  "laravel-rust",
+ "nanasmadu-laravel",
  "pisangambon-laravel",
  "sawomatang-laravel",
  "serde",
