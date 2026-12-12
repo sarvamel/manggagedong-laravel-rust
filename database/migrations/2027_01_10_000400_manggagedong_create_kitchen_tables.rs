@@ -3,7 +3,7 @@ use laravel::db::Transaction;
 /// Create the kitchen tables.
 pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
     tx.schema()
-        .create("mangga_batches", |table| {
+        .create("manggagedong_batches", |table| {
             table.id();
             table.string("key").length(191).unique();
             table.big_integer("recipe_id");
@@ -22,11 +22,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("mangga_batch_movements", |table| {
+        .create("manggagedong_batch_movements", |table| {
             table.id();
             table
                 .foreign_id("batch_id")
-                .references("mangga_batches")
+                .references("manggagedong_batches")
                 .cascade_on_delete();
             table.big_integer("item_id");
             table.big_integer("quantity");
@@ -40,7 +40,7 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("mangga_fulfillments", |table| {
+        .create("manggagedong_fulfillments", |table| {
             table.id();
             table.string("key").length(191).unique();
             table.big_integer("recipe_id");
@@ -57,11 +57,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("mangga_fulfillment_lines", |table| {
+        .create("manggagedong_fulfillment_lines", |table| {
             table.id();
             table
                 .foreign_id("fulfillment_id")
-                .references("mangga_fulfillments")
+                .references("manggagedong_fulfillments")
                 .cascade_on_delete();
             table.big_integer("item_id");
             table.big_integer("quantity");
@@ -74,7 +74,7 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("mangga_waste", |table| {
+        .create("manggagedong_waste", |table| {
             table.id();
             table.string("key").length(191).unique();
             table.big_integer("item_id");

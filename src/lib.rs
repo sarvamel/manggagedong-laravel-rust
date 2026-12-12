@@ -1,9 +1,9 @@
 //! Kitchen batches, fulfillments, and waste for [Laravel for Rust](https://crates.io/crates/laravel-rust).
 //!
-//! The package stores planned production in `mangga_batches`, the movements a
-//! batch writes in `mangga_batch_movements`, order-line consumption in
-//! `mangga_fulfillments` and `mangga_fulfillment_lines`, and stock loss in
-//! `mangga_waste`. [`Kitchen`] explodes recipes through `pisangambon` and
+//! The package stores planned production in `manggagedong_batches`, the movements a
+//! batch writes in `manggagedong_batch_movements`, order-line consumption in
+//! `manggagedong_fulfillments` and `manggagedong_fulfillment_lines`, and stock loss in
+//! `manggagedong_waste`. [`Kitchen`] explodes recipes through `pisangambon` and
 //! writes stock through `jambubiji`.
 //!
 //! ```no_run

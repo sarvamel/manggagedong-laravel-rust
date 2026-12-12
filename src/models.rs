@@ -96,7 +96,7 @@ impl WasteReason {
 }
 
 /// A planned production run for one recipe.
-#[model(table = "mangga_batches")]
+#[model(table = "manggagedong_batches")]
 pub struct PrepBatch {
     /// The primary key.
     pub id: i64,
@@ -126,7 +126,7 @@ pub struct PrepBatch {
 }
 
 /// One ledger movement written by a batch.
-#[model(table = "mangga_batch_movements")]
+#[model(table = "manggagedong_batch_movements")]
 pub struct BatchMovement {
     /// The primary key.
     pub id: i64,
@@ -145,7 +145,7 @@ pub struct BatchMovement {
 }
 
 /// A recipe consumed for one order line, without a batch.
-#[model(table = "mangga_fulfillments")]
+#[model(table = "manggagedong_fulfillments")]
 pub struct Fulfillment {
     /// The primary key.
     pub id: i64,
@@ -171,7 +171,7 @@ pub struct Fulfillment {
 }
 
 /// One ledger movement written by a fulfillment.
-#[model(table = "mangga_fulfillment_lines")]
+#[model(table = "manggagedong_fulfillment_lines")]
 pub struct FulfillmentLine {
     /// The primary key.
     pub id: i64,
@@ -188,7 +188,7 @@ pub struct FulfillmentLine {
 }
 
 /// Stock removed from the kitchen outside a sale.
-#[model(table = "mangga_waste")]
+#[model(table = "manggagedong_waste")]
 pub struct Waste {
     /// The primary key.
     pub id: i64,

@@ -8,9 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Prep batches in `mangga_batches` and their movements in `mangga_batch_movements`.
-- Order-line consumption in `mangga_fulfillments` and `mangga_fulfillment_lines`.
-- Stock loss in `mangga_waste`.
+- Prep batches in `manggagedong_batches` and their movements in `manggagedong_batch_movements`.
+- Order-line consumption in `manggagedong_fulfillments` and `manggagedong_fulfillment_lines`.
+- Stock loss in `manggagedong_waste`.
 - `Kitchen::plan`, `start`, `complete`, `fulfill`, `reverse_fulfillment`, and
   `record_waste`.
 - Completion writes `prep_out` and `prep_in` movements; fulfillment writes `sale`;
