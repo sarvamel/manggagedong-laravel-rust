@@ -3,6 +3,7 @@
 mod complete;
 mod find;
 mod fulfill;
+mod integration;
 mod plan;
 mod record_waste;
 mod reverse_fulfillment;

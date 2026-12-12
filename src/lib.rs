@@ -18,12 +18,16 @@
 //! ```
 
 mod error;
+mod events;
+mod integration;
 mod models;
 mod provider;
 mod services;
 mod support;
 
 pub use error::{ManggaError, ManggaResult};
+pub use events::BatchCompleted;
+pub use integration::{BATCH_COLUMN, BATCH_TABLE, BatchId, HasBatch, batch_column};
 pub use models::{
     BatchMovement, BatchMovementKind, BatchStatus, Fulfillment, FulfillmentLine, FulfillmentStatus, PrepBatch, Waste,
     WasteReason,

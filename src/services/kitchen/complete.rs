@@ -5,6 +5,7 @@ use laravel::time::Timestamp;
 use pisangambon_laravel::Recipes;
 
 use crate::error::{ManggaError, ManggaResult};
+use crate::events::BatchCompleted;
 use crate::models::{BatchMovement, BatchMovementKind, BatchStatus};
 use crate::support::{BatchResult, normalize_key};
 
@@ -119,6 +120,15 @@ impl Kitchen {
         })
         .await;
 
-        crate::error::unpack(outcome)
+        let result = crate::error::unpack(outcome)?;
+
+        BatchCompleted {
+            batch_id: result.batch.id,
+            outlet_key: result.batch.outlet_key.clone(),
+        }
+        .dispatch()
+        .await?;
+
+        Ok(result)
     }
 }
