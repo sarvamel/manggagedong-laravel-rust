@@ -8,11 +8,11 @@
 //!
 //! ```no_run
 //! use laravel::Application;
-//! use manggagedong_laravel::ManggaGedongServiceProvider;
+//! use manggagedong_laravel::ManggagedongServiceProvider;
 //!
 //! let _app = Application::configure()
 //!     .with_providers(|providers| {
-//!         providers.add(ManggaGedongServiceProvider);
+//!         providers.add(ManggagedongServiceProvider);
 //!     })
 //!     .create();
 //! ```
@@ -32,6 +32,6 @@ pub use models::{
     BatchMovement, BatchMovementKind, BatchStatus, Fulfillment, FulfillmentLine, FulfillmentStatus, PrepBatch, Waste,
     WasteReason,
 };
-pub use provider::ManggaGedongServiceProvider;
+pub use provider::ManggagedongServiceProvider;
 pub use services::kitchen::Kitchen;
 pub use support::{BatchResult, FulfillOrderLine, NewBatch, NewWaste};

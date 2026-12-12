@@ -1,20 +1,20 @@
 use jambubiji_laravel::JambubijiServiceProvider;
 use laravel::foundation::{Application, ApplicationBuilder};
-use manggagedong_laravel::ManggaGedongServiceProvider;
-use nanasmadu_laravel::NanasMaduServiceProvider;
-use pisangambon_laravel::PisangAmbonServiceProvider;
-use sawomatang_laravel::SawoMatangServiceProvider;
+use manggagedong_laravel::ManggagedongServiceProvider;
+use nanasmadu_laravel::NanasmaduServiceProvider;
+use pisangambon_laravel::PisangambonServiceProvider;
+use sawomatang_laravel::SawomatangServiceProvider;
 
 /// Build the test application shared by the package's integration tests.
 pub fn configure() -> ApplicationBuilder {
     let builder = Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_providers(|providers| {
-            providers.add(SawoMatangServiceProvider);
-            providers.add(NanasMaduServiceProvider);
-            providers.add(PisangAmbonServiceProvider);
+            providers.add(SawomatangServiceProvider);
+            providers.add(NanasmaduServiceProvider);
+            providers.add(PisangambonServiceProvider);
             providers.add(JambubijiServiceProvider);
-            providers.add(ManggaGedongServiceProvider);
+            providers.add(ManggagedongServiceProvider);
         })
         .refresh_database();
 
