@@ -1,12 +1,12 @@
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 
-use manggagedong_laravel::ManggaGedongServiceProvider;
+use manggagedong_laravel::ManggagedongServiceProvider;
 
 pub(crate) fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_providers(|providers| {
-            providers.add(ManggaGedongServiceProvider);
+            providers.add(ManggagedongServiceProvider);
         })
         .with_routing(|routing, _| {
             routing.web(|route| {

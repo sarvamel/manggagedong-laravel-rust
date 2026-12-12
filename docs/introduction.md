@@ -4,16 +4,16 @@
 aplikasi Laravel for Rust. Package ini memecah resep lewat `pisangambon` dan menulis
 stok lewat `jambubiji`.
 
-Provider `ManggaGedongServiceProvider` mendaftarkan migrasi package. Daftarkan provider
+Provider `ManggagedongServiceProvider` mendaftarkan migrasi package. Daftarkan provider
 di aplikasi:
 
 ```rust
 use laravel::Application;
-use manggagedong_laravel::ManggaGedongServiceProvider;
+use manggagedong_laravel::ManggagedongServiceProvider;
 
 let app = Application::configure()
     .with_providers(|providers| {
-        providers.add(ManggaGedongServiceProvider);
+        providers.add(ManggagedongServiceProvider);
     })
     .create();
 ```

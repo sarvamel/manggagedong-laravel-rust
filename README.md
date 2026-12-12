@@ -3,7 +3,7 @@
 Package Laravel for Rust untuk batch dapur, fulfillment order, dan waste.
 
 - Crate: `manggagedong-laravel`
-- Provider: `ManggaGedongServiceProvider`
+- Provider: `ManggagedongServiceProvider`
 - Target: Rust 1.99, edition 2024, `laravel-rust` 0.3.0
 
 ## Tipe
