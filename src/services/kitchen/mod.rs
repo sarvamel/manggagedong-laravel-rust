@@ -1,5 +1,6 @@
 //! Kitchen batches, fulfillments, and waste.
 
+mod cancel;
 mod complete;
 mod find;
 mod fulfill;
@@ -9,7 +10,7 @@ mod record_waste;
 mod reverse_fulfillment;
 mod start;
 
-use nanasmadu_laravel::Item;
+use nanasmadu_laravel::{Catalog, Item, ItemId};
 use pisangambon_laravel::{Recipe, Recipes};
 
 use crate::error::{ManggaError, ManggaResult};
@@ -27,10 +28,10 @@ impl Kitchen {
 }
 
 pub(crate) async fn item(item_id: i64) -> ManggaResult<Item> {
-    Item::query()
-        .filter(Item::id.eq(item_id))
-        .first()
-        .await?
+    Catalog::new()
+        .find_item_by_id(ItemId::new(item_id))
+        .await
+        .map_err(|error| ManggaError::Database(error.into()))?
         .ok_or(ManggaError::ItemNotFound(item_id))
 }
 
