@@ -45,9 +45,11 @@ cargo clippy -p manggagedong-laravel --all-targets --features sqlite -- -D warni
 
 ## Instalasi
 
-Selama package belum dipublikasikan, gunakan path dependency ke direktori sibling:
+Crate tersedia di crates.io:
 
 ```toml
 [dependencies]
-manggagedong-laravel = { path = "../manggagedong-laravel-rust" }
+manggagedong-laravel = "0.1"
 ```
+
+Daftarkan `ManggagedongServiceProvider`; lihat `docs/installation.md` untuk langkah lengkap.
