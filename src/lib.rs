@@ -27,7 +27,10 @@ mod support;
 
 pub use error::{ManggaError, ManggaResult};
 pub use events::BatchCompleted;
-pub use integration::{BATCH_COLUMN, BATCH_TABLE, BatchId, HasBatch, batch_column};
+pub use integration::{
+    BATCH_COLUMN, BATCH_TABLE, BatchId, FULFILLMENT_COLUMN, FULFILLMENT_TABLE, FulfillmentId, HasBatch, HasFulfillment,
+    batch_column, fulfillment_column,
+};
 pub use models::{
     BatchMovement, BatchMovementKind, BatchStatus, Fulfillment, FulfillmentLine, FulfillmentStatus, PrepBatch, Waste,
     WasteReason,
