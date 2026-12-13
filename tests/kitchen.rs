@@ -255,3 +255,56 @@ async fn plan_rejects_a_unit_mismatch(_app: Application) -> laravel::Result<()> 
 
     Ok(())
 }
+
+async fn planned_batch(key: &str) -> i64 {
+    let water = ingredient(&format!("{key}-water"), "ml").await;
+    let drink = product_item(&format!("{key}-drink"), "ml", Some(&format!("stock:{key}-drink"))).await;
+
+    Catalog::new()
+        .create_product(NewProduct::new(drink, "Coffee", StockMode::Stocked))
+        .await
+        .expect("product");
+
+    let recipe_id = recipe(key, drink, 1_000, "ml", &[(water, 1_000, "ml")]).await;
+
+    kitchen()
+        .plan(NewBatch::new(key, recipe_id, 2_000, OUTLET))
+        .await
+        .expect("batch")
+        .id
+}
+
+#[laravel::test(app = common::create)]
+async fn cancels_a_planned_batch(_app: Application) -> laravel::Result<()> {
+    let batch_id = planned_batch("cancel-1").await;
+
+    let cancelled = kitchen().cancel(batch_id).await?;
+
+    assert_eq!(cancelled.status, BatchStatus::Cancelled);
+
+    let again = kitchen().cancel(batch_id).await?;
+    assert_eq!(again.status, BatchStatus::Cancelled);
+
+    let error = kitchen().start(batch_id).await.unwrap_err();
+
+    assert!(matches!(error, ManggaError::InvalidBatchStatus { .. }));
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn refuses_to_cancel_a_started_batch(_app: Application) -> laravel::Result<()> {
+    let batch_id = planned_batch("cancel-2").await;
+
+    kitchen().start(batch_id).await?;
+
+    let error = kitchen().cancel(batch_id).await.unwrap_err();
+
+    assert!(matches!(error, ManggaError::InvalidBatchStatus { .. }));
+
+    let stored = kitchen().find_batch(batch_id).await?.expect("batch");
+
+    assert_eq!(stored.status, BatchStatus::InProgress);
+
+    Ok(())
+}

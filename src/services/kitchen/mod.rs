@@ -1,5 +1,6 @@
 //! Kitchen batches, fulfillments, and waste.
 
+mod cancel;
 mod complete;
 mod find;
 mod fulfill;

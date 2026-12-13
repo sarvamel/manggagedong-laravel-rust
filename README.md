@@ -19,6 +19,8 @@ Package Laravel for Rust untuk batch dapur, fulfillment order, dan waste.
 
 - Batch bergerak `planned` → `in_progress` → `completed`; batch yang selesai atau
   dibatalkan tidak bisa dimulai, dan batch yang belum dimulai tidak bisa diselesaikan.
+- `cancel` membatalkan batch `planned`; batch `in_progress` atau `completed` tidak
+  bisa dibatalkan, dan membatalkan batch `cancelled` mengembalikan batch yang sama.
 - `complete` berjalan dalam satu transaksi luar. Bahan keluar dengan movement
   `prep_out`; output batch masuk dengan `prep_in`.
 - Output resep harus memakai satuan dasar item output dan item output wajib punya
