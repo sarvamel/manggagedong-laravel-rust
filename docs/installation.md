@@ -103,7 +103,7 @@ Both start a Docker service, as defined in `docker-compose.yml` and the `justfil
 cargo test -p manggagedong-laravel --all-targets --features sqlite
 ```
 
-At `0.1.2` this runs 9 kitchen tests and 2 integration tests. A fresh application can then
+At `0.1.8` this runs 9 kitchen tests and 2 integration tests. A fresh application can then
 plan a batch against an active recipe whose output unit matches the output item's base unit and
 whose output item has a `ledger_key`. See [Usage](usage.md) for the first call.
 

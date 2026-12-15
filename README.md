@@ -5,7 +5,7 @@ batches, order-line fulfillment, and waste. The package explodes recipes through
 `pisangambon` and writes every stock change to `jambubiji`. It stores the documents and their
 ledger links; it never stores a balance.
 
-- Crate: `manggagedong-laravel` `0.1.2`
+- Crate: `manggagedong-laravel` `0.1.8`
 - Provider: `ManggagedongServiceProvider`
 - Target: Rust 1.99, edition 2024, `laravel-rust` 0.3.0
 - Tables: `manggagedong_batches`, `manggagedong_batch_movements`, `manggagedong_fulfillments`,
@@ -320,7 +320,7 @@ cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 ```
 
-At `0.1.2` the suite has 9 kitchen tests, 2 integration tests, and 1 doctest. The kitchen
+At `0.1.8` the suite has 9 kitchen tests, 2 integration tests, and 1 doctest. The kitchen
 tests cover plan/start/complete, replay, fulfillment and reversal, waste replay, status guards,
 insufficient stock rollback, a prepared output without a ledger key, a unit mismatch, and
 cancellation. Run the PostgreSQL and MySQL variants with `just test-pg` and `just test-mysql`.
@@ -328,7 +328,7 @@ cancellation. Run the PostgreSQL and MySQL variants with `just test-pg` and `jus
 ## Compatibility
 
 Rust 1.99, edition 2024, `laravel-rust` 0.3.0. The lockfile resolves `pisangambon-laravel`,
-`nanasmadu-laravel`, `sawomatang-laravel`, and `jambubiji-laravel` at `0.1.0`
+`nanasmadu-laravel`, `sawomatang-laravel`, and `jambubiji-laravel` at `0.1.8`
 ([`Cargo.lock:1520-1522`](Cargo.lock#L1520-L1522),
 [`Cargo.lock:2576-2578`](Cargo.lock#L2576-L2578),
 [`Cargo.lock:2741-2743`](Cargo.lock#L2741-L2743),
