@@ -7,15 +7,15 @@
 | Rust | `1.99` or newer | `Cargo.toml:5` |
 | Edition | 2024 | `Cargo.toml:4` |
 | `laravel-rust` | `0.3.0` with `database` | `Cargo.toml:42` |
-| `pisangambon-laravel` | `0.1.0` (caret) | `Cargo.toml:45` |
-| `sawomatang-laravel` | `0.1.0` (caret) | `Cargo.toml:46` |
-| `nanasmadu-laravel` | `0.1.0` (caret) | `Cargo.toml:47` |
-| `jambubiji-laravel` | `0.1.0` (caret) | `Cargo.toml:48` |
+| `pisangambon-laravel` | `0.1.8` (caret) | `Cargo.toml:45` |
+| `sawomatang-laravel` | `0.1.8` (caret) | `Cargo.toml:46` |
+| `nanasmadu-laravel` | `0.1.8` (caret) | `Cargo.toml:47` |
+| `jambubiji-laravel` | `0.1.8` (caret) | `Cargo.toml:48` |
 | SQLite | `sqlite` feature | `Cargo.toml:53`, `justfile:3-6` |
 | PostgreSQL | `postgres` feature | `Cargo.toml:54`, `justfile:12-15` |
 | MySQL | `mysql` feature | `Cargo.toml:55`, `justfile:17-20` |
 
-The lockfile resolves every sibling at `0.1.0`:
+The lockfile resolves every sibling at `0.1.8`:
 `jambubiji-laravel` ([`Cargo.lock:1520-1522`](../Cargo.lock#L1520-L1522)),
 `nanasmadu-laravel` ([`Cargo.lock:2576-2578`](../Cargo.lock#L2576-L2578)),
 `pisangambon-laravel` ([`Cargo.lock:2741-2743`](../Cargo.lock#L2741-L2743)),
@@ -81,7 +81,7 @@ through the registry.
 
 ## Version notes
 
-- Crate version `0.1.2`; `CHANGELOG.md` records `0.1.2` and `0.1.0`
+- Crate version `0.1.8`; `CHANGELOG.md` records `0.1.8`, `0.1.2`, and `0.1.0`
   ([`Cargo.toml:3`](../Cargo.toml#L3), [`CHANGELOG.md:7-28`](../CHANGELOG.md#L7-L28)).
 - `0.1.2` added the fulfillment integration surface: `FulfillmentId`, `HasFulfillment`,
   `FULFILLMENT_TABLE`, `FULFILLMENT_COLUMN`, `fulfillment_column`, and the fulfillment lookup
@@ -98,7 +98,7 @@ through the registry.
 
 | Item | Observed | Guidance |
 | --- | --- | --- |
-| Manifest caret ranges | `0.1.0` allows newer `0.1.x`; the lock pins `0.1.0` | Test a bump before publishing. The calls this crate uses exist in Pisangambon `0.1.1`/`0.1.2`, Nanasmadu `0.1.1`/`0.1.2`, and Jambubiji `0.1.1`, but this crate's suite has only run at the lock versions |
+| Manifest caret ranges | `0.1.8` allows newer `0.1.x`; the lock pins `0.1.8` | Test a bump before publishing. The calls this crate uses exist in Pisangambon, Nanasmadu, and Jambubiji `0.1.8`, but this crate's suite has only run at the lock versions |
 | `sawomatang` unused in `src` | Manifest and test harness only | Do not remove without checking the sibling provider chain |
 | Unused error variants | `InvalidExplosion`, `WasteNotFound` | Do not document them as active failures |
 | No tags | Version in `Cargo.toml` and changelog only | Cite the commit |
